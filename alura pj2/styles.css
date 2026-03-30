@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-start: #0a0a0a;
+    --bg-end: #1a1a1a;
+    --text: #ffffff;
+    --card-bg: rgba(15, 15, 15, 0.85);
+    --card-border: rgba(255, 255, 255, 0.2);
+    --accent: #f18e8e;
+    --caption: #b3b3b3;
+    --button-bg: rgba(255, 255, 255, 0.08);
+    --button-border: rgba(255, 255, 255, 0.45);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+}
+
+body.light {
+    --bg-start: #f5f7fb;
+    --bg-end: #d8e4f3;
+    --text: #1f2a37;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --accent: #db5e5e;
+    --caption: #4f5966;
+    --button-bg: rgba(31, 42, 55, 0.12);
+    --button-border: rgba(31, 42, 55, 0.2);
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeIn 0.8s ease-in;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.header-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.theme-toggle,
+.catalog-link {
+    padding: 8px 14px;
+    border: 1px solid var(--button-border);
+    background: var(--button-bg);
+    color: var(--text);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover,
+.catalog-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text);
+}
+
+body.light .theme-toggle:hover,
+body.light .catalog-link:hover {
+    background: rgba(31, 42, 55, 0.24);
+}
+
+/* Container de Perfis */
+.container {
+    /* .container é o wrapper; o grid agora está em .profiles-list */
+    width: 100%;
+}
+
+.profiles-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    justify-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-item {
+    width: 100%;
+}
+
+/* Cards de Perfil */
+.profile {
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease, background-color 0.3s ease;
+    text-align: center;
+    animation: slideUp 0.6s ease forwards;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.profile:hover {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+    border-color: var(--accent);
+}
+
+.profile img {
+    width: 180px;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.profile:hover img {
+    border-color: #ffffff;
+    box-shadow: 0 12px 40px rgba(247, 247, 247, 0.5);
+}
+
+.profile figcaption {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-top: 15px;
+    color: var(--caption);
+    transition: color 0.3s ease;
+    text-transform: capitalize;
+}
+
+.profile:hover figcaption {
+    color: #f18e8e;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.profile:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    main {
+        padding: 30px 18px;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .profiles-list {
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+    }
+
+    .profile img {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .profiles-list {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+        gap: 18px;
+    }
+
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    main {
+        padding: 20px 14px;
+        max-width: 100%;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .profiles-list {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 14px;
+    }
+
+    .profile img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile figcaption {
+        font-size: 0.95rem;
+    }
+}
